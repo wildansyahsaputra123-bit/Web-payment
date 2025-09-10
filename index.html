@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran DANA QRIS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(to right, #2575fc, #6a11cb);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .payment-info {
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .payment-info h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .payment-info p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .qris-container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+            transition: transform 0.3s ease;
+        }
+
+        .qris-container:hover {
+            transform: translateY(-5px);
+        }
+
+        .qris-container h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .qris-image {
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .qris-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .qris-image img:hover {
+            transform: scale(1.05);
+        }
+
+        .dana-number {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .dana-number h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .number {
+            font-size: 22px;
+            font-weight: 600;
+            color: #2575fc;
+            background: rgba(37, 117, 252, 0.1);
+            padding: 12px 20px;
+            border-radius: 10px;
+            display: inline-block;
+            margin: 10px 0;
+        }
+
+        .instructions {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 700px;
+        }
+
+        .instructions h3 {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+            background: #e9ecef;
+        }
+
+        .step i {
+            font-size: 30px;
+            color: #2575fc;
+            margin-bottom: 15px;
+        }
+
+        .step p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .steps {
+                flex-direction: column;
+            }
+            
+            .step {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Pembayaran DANA QRIS</h1>
+            <p>Lakukan pembayaran dengan mudah melalui QRIS DANA</p>
+        </div>
+        
+        <div class="content">
+            <div class="payment-info">
+                <h2>Bayar dengan QRIS DANA</h2>
+                <p>Scan QR code di bawah ini menggunakan aplikasi DANA untuk melakukan pembayaran</p>
+            </div>
+            
+            <div class="qris-container">
+                <h3>QRIS DANA</h3>
+                <div class="qris-image">
+                    <img src="https://files.catbox.moe/m5lmxv.jpeg" alt="QRIS DANA">
+                </div>
+                <p>Scan QR code di atas untuk pembayaran</p>
+            </div>
+            
+            <div class="dana-number">
+                <h3>Atau gunakan nomor DANA</h3>
+                <div class="number">
+                    <i class="fas fa-phone-alt"></i> 083192806229
+                </div>
+                <p>Transfer ke nomor DANA di atas untuk pembayaran</p>
+            </div>
+            
+            <div class="instructions">
+                <h3>Cara Pembayaran</h3>
+                <div class="steps">
+                    <div class="step">
+                        <i class="fas fa-qrcode"></i>
+                        <p>Buka aplikasi DANA dan pilih QRIS</p>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-camera"></i>
+                        <p>Scan QR code yang tertera di website</p>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-check-circle"></i>
+                        <p>Konfirmasi nominal dan lakukan pembayaran</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2023 Pembayaran DANA QRIS | Support: 083192806229</p>
+        </div>
+    </div>
+</body>
+</html>
